@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Entrar - página de teste</title>
+<style>
+body { font-family: sans-serif; max-width: 360px; margin: 48px auto; padding: 0 16px; }
+label { display: block; margin-top: 16px; }
+input { width: 100%; padding: 8px; box-sizing: border-box; font-size: 16px; }
+button { margin-top: 20px; padding: 8px 24px; font-size: 16px; }
+#resultado { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Entrar</h1>
+<p>Página de teste. Use só dados de teste.</p>
+<form id="form-login" novalidate>
+<label for="usuario">Usuário</label>
+<input type="text" id="usuario" name="usuario" autocomplete="off">
+<label for="senha">Senha</label>
+<input type="password" id="senha" name="senha" autocomplete="off">
+<button type="submit" id="entrar">Entrar</button>
+</form>
+<p id="resultado" role="status" aria-live="polite"></p>
+<script>
+document.getElementById("form-login").addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  var usuario = document.getElementById("usuario").value;
+  var senha = document.getElementById("senha").value;
+  var resultado = document.getElementById("resultado");
+  if (usuario === "teste" && senha === "Senha-de-teste-7") {
+    resultado.textContent = "Login efetuado. Bem-vindo, teste.";
+  } else {
+    resultado.textContent = "Usuário ou senha inválidos.";
+  }
+});
+</script>
+</body>
+</html>
